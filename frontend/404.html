@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- 404 page — served by the Rust backend for unknown URLs (status 404). -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page not found</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <!-- Absolute paths so this page also works for nested URLs like /foo/bar -->
+  <link rel="stylesheet" href="/assets/css/tailwind.css" />
+  <link rel="stylesheet" href="/assets/css/icons.css" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <main class="notfound">
+    <div class="hero__aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="relative">
+      <p class="eyebrow justify-center"><span class="eyebrow__index">ERR</span> Lost in space</p>
+      <h1 class="notfound__code mt-4"><span class="glitch is-glitching text-gradient" data-text="404">404</span></h1>
+      <p class="mx-auto mt-4 max-w-md text-muted">The page you're looking for drifted out of orbit. Let's get you back to familiar territory.</p>
+      <a href="/" class="btn btn-primary mt-10"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Back to home</span></a>
+    </div>
+  </main>
+</body>
+</html>

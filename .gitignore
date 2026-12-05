@@ -1,0 +1,10 @@
+# Rust build output
+/target
+# Secrets — never commit your real configuration
+.env
+# Node (Tailwind build tools)
+frontend/node_modules/
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/

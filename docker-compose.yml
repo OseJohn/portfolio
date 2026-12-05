@@ -1,0 +1,39 @@
+# =============================================================================
+#  One-command stack:  docker compose up --build
+#  → site + API on http://localhost:8080, PostgreSQL in a named volume.
+#  Email settings are read from .env (SMTP_*, MAIL_*).
+# =============================================================================
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: portfolio      # change for production
+      POSTGRES_DB: portfolio
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d portfolio"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Overrides for the container network (the rest comes from .env)
+      DATABASE_URL: postgres://portfolio:portfolio@db:5432/portfolio
+      FRONTEND_DIR: /app/frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

@@ -1,0 +1,4 @@
+# EDIT: replace yourdomain.com with your real domain
+User-agent: *
+Allow: /
+Sitemap: https://yourdomain.com/sitemap.xml

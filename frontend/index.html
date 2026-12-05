@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<!--
+  ==============================================================================
+   PERSONAL PORTFOLIO — index.html
+  ==============================================================================
+   HOW TO EDIT
+   - Search for "EDIT:" to find every piece of personal content (name, bio,
+     projects, links...). Everything else is layout/markup you rarely touch.
+   - Sections are wrapped in banner comments like  SECTION: ABOUT  so you can
+     jump straight to them with Ctrl/Cmd+F.
+   - Site-wide settings (typing words, API URL, splash timing) live in
+     assets/js/config.js — no need to touch main.js for content changes.
+   - Styling: Tailwind utilities (layout/spacing) + assets/css/styles.css
+     (theme colours, animations, components). After adding NEW Tailwind
+     classes or Font Awesome icons here, rebuild:  npm run build
+  ==============================================================================
+-->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===================== SEO & SOCIAL META (EDIT:) ===================== -->
+  <title>John Akhere — Full-Stack Developer & Creative Technologist</title>
+  <meta name="description" content="Portfolio of John Akhere, a full-stack developer crafting fast, accessible and beautifully animated web experiences with JavaScript, Rust and PostgreSQL." />
+  <meta name="keywords" content="John Akhere, full-stack developer, web developer, Rust, JavaScript, PostgreSQL, portfolio" />
+  <meta name="author" content="John Akhere" />
+  <meta name="theme-color" content="#05060f" />
+  <!-- EDIT: set your real domain, then uncomment -->
+  <!-- <link rel="canonical" href="https://yourdomain.com/" /> -->
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="John Akhere — Full-Stack Developer" />
+  <meta property="og:description" content="Fast, accessible and beautifully animated web experiences." />
+  <!-- EDIT: add a 1200x630 PNG/JPG preview image and your URL, then uncomment -->
+  <!-- <meta property="og:image" content="https://yourdomain.com/assets/img/og-image.png" /> -->
+  <!-- <meta property="og:url" content="https://yourdomain.com/" /> -->
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- ===================== ICONS & MANIFEST ===================== -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- ===================== FONTS ===================== -->
+  <!-- Self-hosted (assets/fonts) — no third-party requests. The two fonts
+       visible on first paint are preloaded; JetBrains Mono loads on demand. -->
+  <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- ===================== STYLES ===================== -->
+  <!-- tailwind.css and icons.css are GENERATED (npm run build). styles.css is hand-written. -->
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <link rel="stylesheet" href="assets/css/icons.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <!-- Apply saved / system theme before first paint (prevents a colour flash) -->
+  <script>
+    document.documentElement.classList.add("js"); // enables JS-only animation states
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) { /* storage blocked — keep default dark theme */ }
+    })();
+  </script>
+
+  <!-- Hide the splash screen if JavaScript is disabled -->
+  <noscript><style>.splash { display: none !important; } [data-reveal] { opacity: 1 !important; transform: none !important; }</style></noscript>
+
+  <!-- Structured data for search engines (EDIT: your details) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "John Akhere",
+      "jobTitle": "Full-Stack Developer",
+      "url": "https://yourdomain.com/",
+      "sameAs": ["https://github.com/yourusername", "https://www.linkedin.com/in/yourusername"]
+    }
+  </script>
+</head>
+
+<body class="antialiased">
+  <!-- Keyboard users can jump straight past the navigation -->
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ============================================================
+       SECTION: SPLASH SCREEN
+       Timing & status messages: assets/js/config.js → splash
+       ============================================================ -->
+  <div id="splash" class="splash" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="splash__panel splash__panel--top"></div>
+    <div class="splash__panel splash__panel--bottom"></div>
+    <div class="splash__grid" aria-hidden="true"></div>
+
+    <div class="splash__content">
+      <div class="splash__logo" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="splash__hex">
+          <defs>
+            <linearGradient id="splashGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22d3ee" />
+              <stop offset="55%" stop-color="#8b5cf6" />
+              <stop offset="100%" stop-color="#ec4899" />
+            </linearGradient>
+          </defs>
+          <polygon class="splash__hex-outer" pathLength="100" points="60,4 108,32 108,88 60,116 12,88 12,32" />
+          <polygon class="splash__hex-inner" pathLength="100" points="60,18 96,39 96,81 60,102 24,81 24,39" />
+        </svg>
+        <!-- EDIT: your initials -->
+        <span class="splash__initials" data-text="JA">JA</span>
+      </div>
+
+      <p class="splash__status font-mono">
+        <span class="text-accent">&gt;</span> <span data-splash-status>Initializing</span><span class="splash__caret">_</span>
+      </p>
+
+      <div class="splash__bar" aria-hidden="true"><span data-splash-bar></span></div>
+
+      <div class="splash__meta font-mono" aria-hidden="true">
+        <span><span data-splash-percent>000</span>%</span>
+        <span>SYS.PORTFOLIO // v2.0</span>
+      </div>
+
+      <button type="button" class="splash__skip font-mono" data-splash-skip>Press any key to skip</button>
+    </div>
+  </div>
+
+  <!-- ===================== CUSTOM CURSOR (desktop only) ===================== -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ===================== SCROLL PROGRESS BAR ===================== -->
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============================================================
+       SECTION: HEADER / NAVIGATION
+       Add or remove a nav item in BOTH the desktop list and the
+       mobile menu below. href must match a section id.
+       ============================================================ -->
+  <header id="site-header" class="site-header">
+    <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Primary">
+      <!-- EDIT: logo initials -->
+      <a href="#home" class="brand font-mono" aria-label="John Akhere — back to top">
+        <span class="brand__bracket">&lt;</span>JA<span class="brand__bracket">/&gt;</span>
+      </a>
+
+      <ul class="nav-links hidden items-center gap-1 lg:flex">
+        <li><a href="#home" class="nav-link" data-nav-link>Home</a></li>
+        <li><a href="#about" class="nav-link" data-nav-link>About</a></li>
+        <li><a href="#skills" class="nav-link" data-nav-link>Skills</a></li>
+        <li><a href="#services" class="nav-link" data-nav-link>Services</a></li>
+        <li><a href="#experience" class="nav-link" data-nav-link>Experience</a></li>
+        <li><a href="#projects" class="nav-link" data-nav-link>Projects</a></li>
+        <li><a href="#testimonials" class="nav-link" data-nav-link>Testimonials</a></li>
+        <li><a href="#contact" class="nav-link" data-nav-link>Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <!-- Theme switch: animation lives in styles.css (06) + main.js (01) -->
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch colour theme">
+          <span class="theme-toggle__icons" aria-hidden="true">
+            <i class="fa-solid fa-sun theme-icon theme-icon--sun"></i>
+            <i class="fa-solid fa-moon theme-icon theme-icon--moon"></i>
+          </span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm hidden md:inline-flex" data-magnetic>
+          <span>Hire me</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <button type="button" id="menu-toggle" class="menu-toggle lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile menu (full-screen overlay) -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true" inert>
+    <ul class="mobile-menu__links">
+      <li><a href="#home" data-nav-link><span class="font-mono">01</span>Home</a></li>
+      <li><a href="#about" data-nav-link><span class="font-mono">02</span>About</a></li>
+      <li><a href="#skills" data-nav-link><span class="font-mono">03</span>Skills</a></li>
+      <li><a href="#services" data-nav-link><span class="font-mono">04</span>Services</a></li>
+      <li><a href="#experience" data-nav-link><span class="font-mono">05</span>Experience</a></li>
+      <li><a href="#projects" data-nav-link><span class="font-mono">06</span>Projects</a></li>
+      <li><a href="#testimonials" data-nav-link><span class="font-mono">07</span>Testimonials</a></li>
+      <li><a href="#contact" data-nav-link><span class="font-mono">08</span>Contact</a></li>
+    </ul>
+    <div class="mobile-menu__socials">
+      <!-- EDIT: social links (keep in sync with hero + footer) -->
+      <a href="https://github.com/yourusername" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/yourusername" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://x.com/yourusername" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://dribbble.com/yourusername" target="_blank" rel="noopener" aria-label="Dribbble"><i class="fa-brands fa-dribbble"></i></a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============================================================
+         SECTION: HERO
+         Typing words: assets/js/config.js → typingWords
+         ============================================================ -->
+    <section id="home" class="hero">
+      <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="relative z-10 mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-4 pb-24 pt-28 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
+        <!-- Left: intro copy -->
+        <div class="hero__copy">
+          <!-- EDIT: availability status -->
+          <p class="status-pill hero-intro" style="--i:0">
+            <span class="status-pill__dot"></span> Available for freelance &amp; full-time roles
+          </p>
+
+          <p class="hero__hello font-mono hero-intro" style="--i:1">Hi there, I'm</p>
+
+          <!-- EDIT: your name -->
+          <h1 class="hero__name hero-intro" style="--i:2">
+            <span class="glitch" data-text="John Akhere">John Akhere</span>
+          </h1>
+
+          <p class="hero__role hero-intro" style="--i:3">
+            <span class="text-muted">I build</span>
+            <span class="typed text-gradient" data-typed aria-hidden="true"></span><span class="typed-caret" aria-hidden="true">|</span>
+          </p>
+
+          <!-- EDIT: one-sentence value proposition -->
+          <p class="hero__tagline hero-intro" style="--i:4">
+            Full-stack developer crafting fast, accessible and delightfully animated digital products -
+            from pixel-perfect interfaces to rock-solid Rust back-ends.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4 hero-intro" style="--i:5">
+            <a href="#projects" class="btn btn-primary" data-magnetic>
+              <span>View my work</span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            </a>
+            <a href="#contact" class="btn btn-ghost" data-magnetic>
+              <span>Let's talk</span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- EDIT: social links -->
+          <ul class="socials mt-10 hero-intro" style="--i:6" aria-label="Social profiles">
+            <li><a href="https://github.com/yourusername" target="_blank" rel="noopener" aria-label="GitHub" data-magnetic><i class="fa-brands fa-github"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/yourusername" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic><i class="fa-brands fa-linkedin-in"></i></a></li>
+            <li><a href="https://x.com/yourusername" target="_blank" rel="noopener" aria-label="X (Twitter)" data-magnetic><i class="fa-brands fa-x-twitter"></i></a></li>
+            <li><a href="https://dribbble.com/yourusername" target="_blank" rel="noopener" aria-label="Dribbble" data-magnetic><i class="fa-brands fa-dribbble"></i></a></li>
+          </ul>
+        </div>
+
+        <!-- Right: animated avatar visual -->
+        <div class="hero__visual hero-intro" style="--i:3">
+          <div class="hero__visual-inner" data-tilt data-tilt-max="8">
+          <div class="orbit orbit--1" aria-hidden="true"><span class="orbit__planet"></span></div>
+          <div class="orbit orbit--2" aria-hidden="true"><span class="orbit__planet"></span></div>
+          <div class="orbit orbit--3" aria-hidden="true"><span class="orbit__planet"></span></div>
+
+          <div class="hero-avatar">
+            <div class="hero-avatar__ring" aria-hidden="true"></div>
+            <!-- EDIT: replace with your photo (square, ~640x640, ideally .webp) -->
+            <img src="assets/img/avatar.svg" alt="Portrait of John Akhere" width="640" height="640" fetchpriority="high" decoding="async" />
+          </div>
+
+          <!-- Floating tech chips (EDIT: your favourite stack) -->
+          <span class="float-chip float-chip--1"><i class="fa-brands fa-rust" aria-hidden="true"></i> Rust</span>
+          <span class="float-chip float-chip--2"><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</span>
+          <span class="float-chip float-chip--3"><i class="fa-solid fa-database" aria-hidden="true"></i> PostgreSQL</span>
+
+          <div class="code-card font-mono" aria-hidden="true">
+            <span class="code-card__k">const</span> dev = {<br />
+            &nbsp;&nbsp;passion: <span class="code-card__s">"∞"</span>,<br />
+            &nbsp;&nbsp;coffee: <span class="code-card__n">true</span><br />
+            };
+          </div>
+          </div><!-- /.hero__visual-inner -->
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-cue__mouse"><span class="scroll-cue__wheel"></span></span>
+        <span class="font-mono">scroll</span>
+      </a>
+    </section>
+
+    <!-- ============================================================
+         SECTION: ABOUT
+         ============================================================ -->
+    <section id="about" class="section">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__index">01</span> About me</span>
+          <h2 class="section-title" data-scramble>Who I am</h2>
+        </header>
+
+        <div class="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+          <!-- Portrait card -->
+          <div class="about-portrait" data-reveal="left">
+            <div class="about-portrait__frame" data-tilt data-tilt-max="6">
+              <!-- EDIT: replace with a second photo or reuse your avatar -->
+              <img src="assets/img/avatar.svg" alt="John Akhere at work" width="640" height="640" loading="lazy" decoding="async" />
+              <div class="about-portrait__badge">
+                <span class="about-portrait__badge-num">3+</span>
+                <span class="about-portrait__badge-label">Years crafting<br />for the web</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio -->
+          <div data-reveal="right">
+            <!-- EDIT: your bio -->
+            <h3 class="font-display text-2xl font-semibold leading-snug sm:text-3xl">
+              A developer who obsesses over the <span class="text-gradient">creativty and the logic behind Backend systems </span> but rarely notice.
+            </h3>
+            <p class="mt-5 text-muted leading-relaxed">
+              I'm a full-stack developer who loves turning complex problems into simple, elegant and
+              high-performing products. My work sits where engineering meets design - I care as much about a
+              smooth 60fps animation as I do about a well-indexed database query.
+            </p>
+            <p class="mt-4 text-muted leading-relaxed">
+              Over the years I've shipped e-commerce platforms, real-time dashboards, design systems and APIs
+              for startups and established teams. When I'm not coding, you'll find me exploring new tech,
+              contributing to open source or sketching interface ideas.
+            </p>
+
+            <!-- Quick facts (EDIT:) -->
+            <dl class="facts mt-8 grid gap-3 sm:grid-cols-2">
+              <div class="fact"><dt><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Location</dt><dd>Remote · Worldwide</dd></div>
+              <div class="fact"><dt><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Experience</dt><dd>3+ years</dd></div>
+              <div class="fact"><dt><i class="fa-solid fa-language" aria-hidden="true"></i> Languages</dt><dd>English</dd></div>
+              <div class="fact"><dt><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Freelance / Remote</dt><dd>Available</dd></div>
+            </dl>
+
+            <div class="mt-9 flex flex-wrap gap-4">
+              <!-- EDIT: put your CV at assets/docs/resume.pdf -->
+              <a href="assets/docs/resume.pdf" class="btn btn-primary" download data-magnetic>
+                <span>Download CV</span><i class="fa-solid fa-download" aria-hidden="true"></i>
+              </a>
+              <a href="#contact" class="btn btn-ghost" data-magnetic><span>Get in touch</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated stats (EDIT: data-count = final number) -->
+        <div class="stats mt-20 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div class="stat glass-card" data-reveal style="--d:0">
+            <span class="stat__num"><span data-count="3">0</span>+</span>
+            <span class="stat__label">Years experience</span>
+          </div>
+          <div class="stat glass-card" data-reveal style="--d:1">
+            <span class="stat__num"><span data-count="15">0</span>+</span>
+            <span class="stat__label">Projects delivered</span>
+          </div>
+          <div class="stat glass-card" data-reveal style="--d:2">
+            <span class="stat__num"><span data-count="14">0</span>+</span>
+            <span class="stat__label">Happy clients</span>
+          </div>
+          <div class="stat glass-card" data-reveal style="--d:3">
+            <span class="stat__num"><span data-count="1200">0</span>+</span>
+            <span class="stat__label">Cups of coffee</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: SKILLS
+         Each bar: data-level="0-100". Marquee items below are
+         duplicated automatically by JS for a seamless loop.
+         ============================================================ -->
+    <section id="skills" class="section section--alt">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__index">02</span> Skills</span>
+          <h2 class="section-title" data-scramble>My tech arsenal</h2>
+          <p class="section-sub">Tools and technologies I use to bring ideas to life — chosen for the job, never for the hype.</p>
+        </header>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Skill group: Frontend (EDIT:) -->
+          <article class="skill-group glass-card spotlight" data-reveal style="--d:0">
+            <div class="skill-group__icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
+            <h3 class="skill-group__title">Frontend</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="95"><div class="skill__meta"><span>HTML5 &amp; CSS3</span><span class="skill__pct">95%</span></div><div class="skill__track"><span class="skill__bar"></span></div></li>
+              <li class="skill" data-level="92"><div class="skill__meta"><span>JavaScript / TypeScript</span><span class="skill__pct">92%</span></div><div class="skill__track"><span class="skill__bar"></span></div></li>
+              <li class="skill" data-level="88"><div class="skill__meta"><span>React / Next.js</span><span class="skill__pct">88%</span></div><div class="skill__track"><span class="skill__bar"></span></div></li>
+              <li class="skill" data-level="94"><div class="skill__meta"><span>Tailwind / Bootstrap</span><span class="skill__pct">94%</span></div><div class="skill__track"><span class="skill__bar"></span></div></li>
+            </ul>
+          </article>
+
+          <!-- Skill group: Backend (EDIT:) -->
+          <article class="skill-group glass-card spotlight" data-reveal style="--d:1">
+            <div class="skill-group__icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+            <h3 class="skill-group__title">Backend</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="86"><div class="skill__meta"><span>Rust (Axum, Tokio)</span><span class="skill__pct">86%</span></div><div class="skill__track"><span class="skill__bar"></span></div></li>
+              <li class="skill" data-level="88"><div class="skill__meta"><span>Node.js / Express</span><span class="skill__pct">88%</span></div><div class="skill__track"><span class="skill__bar"></span></div></li>
+              <li class="skill" data-level="87"><div class="skill__meta"><span>PostgreSQL</span><span class="skill__pct">87%</span></div><div class="skill__track"><span class="skill__bar"></span></div></li>
+              <li class="skill" data-level="90"><div class="skill__meta"><span>REST &amp; GraphQL APIs</span><span class="skill__pct">90%</span></div><div class="skill__track"><span class="skill__bar"></span></div></li>
+            </ul>
+          </article>
+
+          <!-- Skill group: Tools & DevOps (EDIT:) -->
+          <article class="skill-group glass-card spotlight md:col-span-2 lg:col-span-1" data-reveal style="--d:2">
+            <div class="skill-group__icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+            <h3 class="skill-group__title">Tools &amp; DevOps</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="93"><div class="skill__meta"><span>Git &amp; GitHub</span><span class="skill__pct">93%</span></div><div class="skill__track"><span class="skill__bar"></span></div></li>
+              <li class="skill" data-level="82"><div class="skill__meta"><span>Docker &amp; CI/CD</span><span class="skill__pct">82%</span></div><div class="skill__track"><span class="skill__bar"></span></div></li>
+              <li class="skill" data-level="85"><div class="skill__meta"><span>Linux &amp; Cloud (AWS)</span><span class="skill__pct">85%</span></div><div class="skill__track"><span class="skill__bar"></span></div></li>
+              <li class="skill" data-level="80"><div class="skill__meta"><span>Figma &amp; UI Design</span><span class="skill__pct">80%</span></div><div class="skill__track"><span class="skill__bar"></span></div></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- Tech marquee (EDIT: list once — JS clones it for the loop) -->
+      <div class="marquee mt-20" aria-label="Technologies I work with">
+        <ul class="marquee__track" data-marquee>
+          <li><i class="fa-brands fa-html5"></i> HTML5</li>
+          <li><i class="fa-brands fa-css3-alt"></i> CSS3</li>
+          <li><i class="fa-brands fa-js"></i> JavaScript</li>
+          <li><i class="fa-brands fa-react"></i> React</li>
+          <li><i class="fa-brands fa-vuejs"></i> Vue</li>
+          <li><i class="fa-brands fa-node-js"></i> Node.js</li>
+          <li><i class="fa-brands fa-rust"></i> Rust</li>
+          <li><i class="fa-solid fa-database"></i> PostgreSQL</li>
+          <li><i class="fa-brands fa-docker"></i> Docker</li>
+          <li><i class="fa-brands fa-aws"></i> AWS</li>
+          <li><i class="fa-brands fa-git-alt"></i> Git</li>
+          <li><i class="fa-brands fa-figma"></i> Figma</li>
+          <li><i class="fa-brands fa-linux"></i> Linux</li>
+          <li><i class="fa-brands fa-python"></i> Python</li>
+        </ul>
+      </div>
+      <div class="marquee marquee--reverse mt-4" aria-hidden="true">
+        <ul class="marquee__track" data-marquee>
+          <li>Responsive Design</li><li>Accessibility</li><li>Performance</li><li>SEO</li>
+          <li>Micro-interactions</li><li>System Design</li><li>Testing</li><li>Clean Code</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: SERVICES
+         ============================================================ -->
+    <section id="services" class="section">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__index">03</span> Services</span>
+          <h2 class="section-title" data-scramble>What I can do for you</h2>
+          <p class="section-sub">End-to-end product development — from the first wireframe to a production deployment that scales.</p>
+        </header>
+
+        <!-- EDIT: services (icon = any Font Awesome class) -->
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="service glass-card spotlight" data-reveal style="--d:0">
+            <span class="service__num font-mono">01</span>
+            <div class="service__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+            <h3 class="service__title">Web App Development</h3>
+            <p class="service__text">Modern, responsive web applications built with clean architecture and a performance budget from day one.</p>
+          </article>
+          <article class="service glass-card spotlight" data-reveal style="--d:1">
+            <span class="service__num font-mono">02</span>
+            <div class="service__icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+            <h3 class="service__title">Backend &amp; APIs</h3>
+            <p class="service__text">Secure, blazing-fast REST and GraphQL APIs in Rust or Node.js, designed to grow with your business.</p>
+          </article>
+          <article class="service glass-card spotlight" data-reveal style="--d:2">
+            <span class="service__num font-mono">03</span>
+            <div class="service__icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></div>
+            <h3 class="service__title">UI/UX &amp; Motion</h3>
+            <p class="service__text">Intuitive interfaces with meaningful micro-interactions that make products feel alive and effortless.</p>
+          </article>
+          <article class="service glass-card spotlight" data-reveal style="--d:3">
+            <span class="service__num font-mono">04</span>
+            <div class="service__icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+            <h3 class="service__title">Database Design</h3>
+            <p class="service__text">Well-modelled PostgreSQL schemas, migrations and query tuning so your data stays fast and consistent.</p>
+          </article>
+          <article class="service glass-card spotlight" data-reveal style="--d:4">
+            <span class="service__num font-mono">05</span>
+            <div class="service__icon"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></div>
+            <h3 class="service__title">Performance &amp; SEO</h3>
+            <p class="service__text">Core Web Vitals audits, accessibility fixes and technical SEO that move real business metrics.</p>
+          </article>
+          <article class="service glass-card spotlight" data-reveal style="--d:5">
+            <span class="service__num font-mono">06</span>
+            <div class="service__icon"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i></div>
+            <h3 class="service__title">DevOps &amp; Deployment</h3>
+            <p class="service__text">Dockerised builds, CI/CD pipelines and cloud deployments with monitoring baked in.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: EXPERIENCE & EDUCATION (tabbed timeline)
+         Copy a <li class="timeline__item"> block to add an entry.
+         ============================================================ -->
+    <section id="experience" class="section section--alt">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__index">04</span> Journey</span>
+          <h2 class="section-title" data-scramble>Experience &amp; education</h2>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Career timeline" data-reveal>
+          <button type="button" class="tab is-active" role="tab" id="tab-work" aria-selected="true" aria-controls="panel-work" data-tab="work">
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i> Experience
+          </button>
+          <button type="button" class="tab" role="tab" id="tab-edu" aria-selected="false" aria-controls="panel-edu" data-tab="edu" tabindex="-1">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education
+          </button>
+          <span class="tabs__indicator" aria-hidden="true"></span>
+        </div>
+
+        <!-- Work timeline (EDIT: placeholder roles — replace with your own) -->
+        <div id="panel-work" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-work">
+          <ol class="timeline">
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__card glass-card">
+                <span class="timeline__date font-mono">2023 — Present</span>
+                <h3 class="timeline__title">Senior Full-Stack Developer</h3>
+                <p class="timeline__org">Nova Digital Studio · Remote</p>
+                <ul class="timeline__points">
+                  <li>Led a team of 4 rebuilding a legacy platform in Rust + React, cutting API latency by 70%.</li>
+                  <li>Introduced a component library and CI pipeline that halved release time.</li>
+                </ul>
+                <div class="tag-list"><span class="tag">Rust</span><span class="tag">React</span><span class="tag">PostgreSQL</span></div>
+              </div>
+            </li>
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__card glass-card">
+                <span class="timeline__date font-mono">2021 — 2023</span>
+                <h3 class="timeline__title">Full-Stack Developer</h3>
+                <p class="timeline__org">BrightPath Technologies</p>
+                <ul class="timeline__points">
+                  <li>Built a real-time analytics dashboard used by 20k+ daily users.</li>
+                  <li>Designed REST APIs and database schemas for three client products.</li>
+                </ul>
+                <div class="tag-list"><span class="tag">Node.js</span><span class="tag">Vue</span><span class="tag">Docker</span></div>
+              </div>
+            </li>
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__card glass-card">
+                <span class="timeline__date font-mono">2019 — 2021</span>
+                <h3 class="timeline__title">Frontend Developer</h3>
+                <p class="timeline__org">Pixel &amp; Code Agency</p>
+                <ul class="timeline__points">
+                  <li>Delivered 25+ responsive marketing sites and landing pages with a 95+ Lighthouse score.</li>
+                  <li>Introduced motion guidelines that became the agency's house style.</li>
+                </ul>
+                <div class="tag-list"><span class="tag">JavaScript</span><span class="tag">Tailwind</span><span class="tag">GSAP</span></div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Education timeline (EDIT:) -->
+        <div id="panel-edu" class="tab-panel" role="tabpanel" aria-labelledby="tab-edu" hidden>
+          <ol class="timeline">
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__card glass-card">
+                <span class="timeline__date font-mono">2015 — 2019</span>
+                <h3 class="timeline__title">B.Sc. Computer Science</h3>
+                <p class="timeline__org">Your University</p>
+                <ul class="timeline__points">
+                  <li>Graduated with honours; final-year project on real-time collaborative editors.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__card glass-card">
+                <span class="timeline__date font-mono">2022</span>
+                <h3 class="timeline__title">Certification — Cloud Developer</h3>
+                <p class="timeline__org">Certification Provider</p>
+                <ul class="timeline__points">
+                  <li>Designing, deploying and debugging cloud-native applications.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: PROJECTS
+         - data-category must match a filter button's data-filter.
+         - The hidden .project__details block is what the modal shows.
+         - Thumbnails live in assets/img/projects/ (swap in screenshots).
+         ============================================================ -->
+    <section id="projects" class="section">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__index">05</span> Portfolio</span>
+          <h2 class="section-title" data-scramble>Featured projects</h2>
+          <p class="section-sub">A selection of work I'm proud of. Click any project for the full story.</p>
+        </header>
+
+        <div class="filters" role="group" aria-label="Filter projects" data-reveal>
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="web" aria-pressed="false">Web Apps</button>
+          <button type="button" class="filter" data-filter="backend" aria-pressed="false">Backend</button>
+          <button type="button" class="filter" data-filter="design" aria-pressed="false">UI / UX</button>
+          <button type="button" class="filter" data-filter="oss" aria-pressed="false">Open Source</button>
+        </div>
+
+        <div class="projects grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-projects>
+          <!-- ---------- Project 1 (EDIT:) ---------- -->
+          <article class="project glass-card" data-category="web" data-reveal style="--d:0">
+            <button type="button" class="project__media" data-project-open aria-label="Open details for Nebula Commerce">
+              <img src="assets/img/projects/project-1.svg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+              <span class="project__overlay"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View details</span>
+            </button>
+            <div class="project__body">
+              <span class="project__cat font-mono">Web App</span>
+              <h3 class="project__title">Nebula Commerce</h3>
+              <p class="project__text">A headless e-commerce platform with lightning-fast search and a one-page checkout.</p>
+              <div class="tag-list"><span class="tag">Next.js</span><span class="tag">Rust</span><span class="tag">Stripe</span></div>
+              <div class="project__links">
+                <a href="#" target="_blank" rel="noopener" aria-label="Live demo of Nebula Commerce"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+                <a href="#" target="_blank" rel="noopener" aria-label="Source code of Nebula Commerce"><i class="fa-brands fa-github"></i> Code</a>
+              </div>
+            </div>
+            <div class="project__details" hidden>
+              <p>Nebula is a headless storefront serving 50k+ products. The Rust inventory service answers search queries in under 30ms, while the Next.js front end streams pages for instant loads.</p>
+              <h4>Highlights</h4>
+              <ul>
+                <li>Typo-tolerant instant search with faceted filters</li>
+                <li>One-page checkout with Stripe &amp; Apple Pay</li>
+                <li>Admin dashboard with real-time stock levels</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- ---------- Project 2 (EDIT:) ---------- -->
+          <article class="project glass-card" data-category="web" data-reveal style="--d:1">
+            <button type="button" class="project__media" data-project-open aria-label="Open details for Pulse Analytics">
+              <img src="assets/img/projects/project-2.svg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+              <span class="project__overlay"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View details</span>
+            </button>
+            <div class="project__body">
+              <span class="project__cat font-mono">Web App</span>
+              <h3 class="project__title">Pulse Analytics</h3>
+              <p class="project__text">Real-time analytics dashboard with live charts, alerts and team workspaces.</p>
+              <div class="tag-list"><span class="tag">React</span><span class="tag">WebSockets</span><span class="tag">D3</span></div>
+              <div class="project__links">
+                <a href="#" target="_blank" rel="noopener" aria-label="Live demo of Pulse Analytics"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+                <a href="#" target="_blank" rel="noopener" aria-label="Source code of Pulse Analytics"><i class="fa-brands fa-github"></i> Code</a>
+              </div>
+            </div>
+            <div class="project__details" hidden>
+              <p>Pulse streams millions of events per day into interactive dashboards. Teams set thresholds and get notified the moment a metric drifts.</p>
+              <h4>Highlights</h4>
+              <ul>
+                <li>Sub-second updates over WebSockets</li>
+                <li>Drag-and-drop dashboard builder</li>
+                <li>Role-based access for teams</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- ---------- Project 3 (EDIT:) ---------- -->
+          <article class="project glass-card" data-category="backend" data-reveal style="--d:2">
+            <button type="button" class="project__media" data-project-open aria-label="Open details for Ferrous Gateway">
+              <img src="assets/img/projects/project-3.svg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+              <span class="project__overlay"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View details</span>
+            </button>
+            <div class="project__body">
+              <span class="project__cat font-mono">Backend</span>
+              <h3 class="project__title">Ferrous Gateway</h3>
+              <p class="project__text">A high-performance API gateway in Rust with rate limiting, caching and observability.</p>
+              <div class="tag-list"><span class="tag">Rust</span><span class="tag">Axum</span><span class="tag">Redis</span></div>
+              <div class="project__links">
+                <a href="#" target="_blank" rel="noopener" aria-label="Source code of Ferrous Gateway"><i class="fa-brands fa-github"></i> Code</a>
+              </div>
+            </div>
+            <div class="project__details" hidden>
+              <p>Ferrous sits in front of a dozen micro-services, handling auth, rate limiting and response caching at 40k requests per second on a single node.</p>
+              <h4>Highlights</h4>
+              <ul>
+                <li>Token-bucket rate limiting backed by Redis</li>
+                <li>OpenTelemetry tracing out of the box</li>
+                <li>Hot-reloadable routing configuration</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- ---------- Project 4 (EDIT:) ---------- -->
+          <article class="project glass-card" data-category="design" data-reveal style="--d:3">
+            <button type="button" class="project__media" data-project-open aria-label="Open details for Orbit Design System">
+              <img src="assets/img/projects/project-4.svg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+              <span class="project__overlay"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View details</span>
+            </button>
+            <div class="project__body">
+              <span class="project__cat font-mono">UI / UX</span>
+              <h3 class="project__title">Orbit Design System</h3>
+              <p class="project__text">An accessible component library with design tokens, dark mode and motion primitives.</p>
+              <div class="tag-list"><span class="tag">Figma</span><span class="tag">TypeScript</span><span class="tag">Storybook</span></div>
+              <div class="project__links">
+                <a href="#" target="_blank" rel="noopener" aria-label="Live demo of Orbit Design System"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+              </div>
+            </div>
+            <div class="project__details" hidden>
+              <p>Orbit unifies four product teams under one visual language. Every component ships with keyboard support, ARIA patterns and documented motion.</p>
+              <h4>Highlights</h4>
+              <ul>
+                <li>60+ components, WCAG 2.2 AA compliant</li>
+                <li>Token pipeline from Figma to code</li>
+                <li>Visual regression tests in CI</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- ---------- Project 5 (EDIT:) ---------- -->
+          <article class="project glass-card" data-category="oss" data-reveal style="--d:4">
+            <button type="button" class="project__media" data-project-open aria-label="Open details for Quill CLI">
+              <img src="assets/img/projects/project-5.svg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+              <span class="project__overlay"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View details</span>
+            </button>
+            <div class="project__body">
+              <span class="project__cat font-mono">Open Source</span>
+              <h3 class="project__title">Quill CLI</h3>
+              <p class="project__text">A blazing-fast Markdown static-site generator written in Rust.</p>
+              <div class="tag-list"><span class="tag">Rust</span><span class="tag">CLI</span><span class="tag">Markdown</span></div>
+              <div class="project__links">
+                <a href="#" target="_blank" rel="noopener" aria-label="Source code of Quill CLI"><i class="fa-brands fa-github"></i> Code</a>
+              </div>
+            </div>
+            <div class="project__details" hidden>
+              <p>Quill builds a 1,000-page documentation site in under a second, with live reload, syntax highlighting and themes.</p>
+              <h4>Highlights</h4>
+              <ul>
+                <li>Incremental builds with file-hash caching</li>
+                <li>Plugin system for custom shortcodes</li>
+                <li>Used by several open-source projects for their docs</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- ---------- Project 6 (EDIT:) ---------- -->
+          <article class="project glass-card" data-category="web backend" data-reveal style="--d:5">
+            <button type="button" class="project__media" data-project-open aria-label="Open details for TaskFlow">
+              <img src="assets/img/projects/project-6.svg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+              <span class="project__overlay"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> View details</span>
+            </button>
+            <div class="project__body">
+              <span class="project__cat font-mono">Web App · Backend</span>
+              <h3 class="project__title">TaskFlow</h3>
+              <p class="project__text">A collaborative kanban PWA with offline support and real-time sync.</p>
+              <div class="tag-list"><span class="tag">Vue</span><span class="tag">PostgreSQL</span><span class="tag">PWA</span></div>
+              <div class="project__links">
+                <a href="#" target="_blank" rel="noopener" aria-label="Live demo of TaskFlow"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+                <a href="#" target="_blank" rel="noopener" aria-label="Source code of TaskFlow"><i class="fa-brands fa-github"></i> Code</a>
+              </div>
+            </div>
+            <div class="project__details" hidden>
+              <p>TaskFlow keeps distributed teams in sync — boards update instantly for everyone, and changes made offline merge cleanly when you reconnect.</p>
+              <h4>Highlights</h4>
+              <ul>
+                <li>Conflict-free offline editing</li>
+                <li>Installable PWA with push notifications</li>
+                <li>Row-level security in PostgreSQL</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <p class="projects-empty text-muted" data-projects-empty hidden>No projects in this category yet — check back soon.</p>
+
+        <div class="mt-12 text-center" data-reveal>
+          <!-- EDIT: GitHub profile -->
+          <a href="https://github.com/yourusername" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic>
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>See more on GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: TESTIMONIALS (carousel)
+         PLACEHOLDERS — replace with real quotes before going live.
+         Copy a <figure class="testimonial"> block to add one; the
+         navigation dots are generated automatically.
+         ============================================================ -->
+    <section id="testimonials" class="section section--alt">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <header class="section-head section-head--center" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__index">06</span> Testimonials</span>
+          <h2 class="section-title" data-scramble>Kind words</h2>
+        </header>
+
+        <div class="carousel" data-carousel data-reveal aria-roledescription="carousel" aria-label="Client testimonials">
+          <div class="carousel__viewport">
+            <div class="carousel__track" data-carousel-track>
+              <figure class="testimonial" aria-roledescription="slide">
+                <i class="fa-solid fa-quote-left testimonial__quote-icon" aria-hidden="true"></i>
+                <blockquote>"John delivered our platform ahead of schedule and the attention to detail was outstanding. Our conversion rate jumped 38% after launch."</blockquote>
+                <figcaption>
+                  <span class="testimonial__avatar" aria-hidden="true">SC</span>
+                  <span><strong>Sarah Chen</strong><span>CTO, Lumen Labs</span></span>
+                </figcaption>
+              </figure>
+              <figure class="testimonial" aria-roledescription="slide">
+                <i class="fa-solid fa-quote-left testimonial__quote-icon" aria-hidden="true"></i>
+                <blockquote>"A rare developer who understands both design and engineering. The animations make our product feel premium without slowing it down."</blockquote>
+                <figcaption>
+                  <span class="testimonial__avatar" aria-hidden="true">MO</span>
+                  <span><strong>Michael Okafor</strong><span>Product Lead, Brightwave</span></span>
+                </figcaption>
+              </figure>
+              <figure class="testimonial" aria-roledescription="slide">
+                <i class="fa-solid fa-quote-left testimonial__quote-icon" aria-hidden="true"></i>
+                <blockquote>"Clear communication, clean code and solid architecture. The Rust API John built for us hasn't had a single incident in a year."</blockquote>
+                <figcaption>
+                  <span class="testimonial__avatar" aria-hidden="true">EP</span>
+                  <span><strong>Elena Petrova</strong><span>Engineering Manager, Stackline</span></span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="carousel__controls">
+            <button type="button" class="icon-btn" data-carousel-prev aria-label="Previous testimonial"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+            <div class="carousel__dots" data-carousel-dots role="tablist" aria-label="Choose testimonial"></div>
+            <button type="button" class="icon-btn" data-carousel-next aria-label="Next testimonial"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: CONTACT
+         The form POSTs JSON to the Rust API (../src/), which stores
+         it in PostgreSQL and emails it to you. Endpoint is set in
+         assets/js/config.js → apiBaseUrl / contactEndpoint.
+         Field "name" attributes must match the API — don't rename.
+         ============================================================ -->
+    <section id="contact" class="section">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__index">07</span> Contact</span>
+          <h2 class="section-title" data-scramble>Let's build something remarkable</h2>
+          <p class="section-sub">Have a project in mind, a role to fill or just want to say hi? My inbox is always open.</p>
+        </header>
+
+        <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <!-- Contact info cards (EDIT:) -->
+          <div class="flex flex-col gap-4" data-reveal="left">
+            <div class="info-card glass-card spotlight">
+              <span class="info-card__icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+              <div><h3>Response time</h3><p>Usually within 24 hours</p></div>
+            </div>
+            <div class="info-card glass-card spotlight">
+              <span class="info-card__icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+              <div><h3>Location</h3><p>Remote · Open to relocation</p></div>
+            </div>
+            <div class="info-card glass-card spotlight">
+              <span class="info-card__icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>
+              <div><h3>Open to</h3><p>Freelance · Contract · Full-time</p></div>
+            </div>
+            <!-- Optional: show a public email card. Copy an .info-card above and use
+                 <a href="mailto:you@yourdomain.com">you@yourdomain.com</a>
+                 (the form already delivers to your inbox without exposing your address). -->
+
+            <ul class="socials mt-2" aria-label="Social profiles">
+              <li><a href="https://github.com/yourusername" target="_blank" rel="noopener" aria-label="GitHub" data-magnetic><i class="fa-brands fa-github"></i></a></li>
+              <li><a href="https://www.linkedin.com/in/yourusername" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic><i class="fa-brands fa-linkedin-in"></i></a></li>
+              <li><a href="https://x.com/yourusername" target="_blank" rel="noopener" aria-label="X (Twitter)" data-magnetic><i class="fa-brands fa-x-twitter"></i></a></li>
+              <li><a href="https://dribbble.com/yourusername" target="_blank" rel="noopener" aria-label="Dribbble" data-magnetic><i class="fa-brands fa-dribbble"></i></a></li>
+            </ul>
+          </div>
+
+          <!-- Contact form -->
+          <form id="contact-form" class="contact-form glass-card" novalidate data-reveal="right">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="field">
+                <label for="cf-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required minlength="2" maxlength="100" aria-describedby="cf-name-error" />
+                <p class="field__error" id="cf-name-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="cf-email">Email address <span aria-hidden="true">*</span></label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required maxlength="254" aria-describedby="cf-email-error" />
+                <p class="field__error" id="cf-email-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="cf-subject">Subject</label>
+                <input id="cf-subject" name="subject" type="text" placeholder="Project inquiry" maxlength="150" aria-describedby="cf-subject-error" />
+                <p class="field__error" id="cf-subject-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <!-- EDIT: budget options (values are free text, max 50 chars) -->
+                <label for="cf-budget">Budget</label>
+                <div class="select-wrap">
+                  <select id="cf-budget" name="budget" aria-describedby="cf-budget-error">
+                    <option value="">Select a range</option>
+                    <option value="< $1k">Less than $1k</option>
+                    <option value="$1k – $5k">$1k – $5k</option>
+                    <option value="$5k – $15k">$5k – $15k</option>
+                    <option value="$15k+">$15k+</option>
+                    <option value="Full-time role">Full-time role</option>
+                  </select>
+                </div>
+                <p class="field__error" id="cf-budget-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field mt-5">
+              <label for="cf-message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="cf-message" name="message" rows="6" placeholder="Tell me about your project, timeline and goals..." required minlength="10" maxlength="5000" aria-describedby="cf-message-error cf-message-count"></textarea>
+              <div class="flex items-start justify-between gap-4">
+                <p class="field__error" id="cf-message-error" aria-live="polite"></p>
+                <span class="field__count font-mono" id="cf-message-count"><span data-char-count>0</span>/5000</span>
+              </div>
+            </div>
+
+            <!-- Honeypot: invisible to humans, bots fill it in. Do not remove. -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="cf-website">Leave this field empty</label>
+              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="mt-7 flex flex-wrap items-center justify-between gap-4">
+              <p class="text-sm text-muted"><i class="fa-solid fa-lock" aria-hidden="true"></i> Your details are never shared.</p>
+              <button type="submit" class="btn btn-primary submit-btn" data-magnetic>
+                <span class="submit-btn__label">Send message</span>
+                <i class="fa-solid fa-paper-plane submit-btn__icon" aria-hidden="true"></i>
+                <span class="submit-btn__spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       SECTION: FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="footer-cta" data-reveal>
+        <h2 class="font-display text-3xl font-semibold sm:text-5xl">Got an idea? <span class="text-gradient">Let's make it real.</span></h2>
+        <a href="#contact" class="btn btn-primary" data-magnetic><span>Start a project</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="#home" class="brand font-mono" aria-label="Back to top">
+          <span class="brand__bracket">&lt;</span>JA<span class="brand__bracket">/&gt;</span>
+        </a>
+        <!-- EDIT: your name -->
+        <p class="text-sm text-muted">© <span data-year></span> John Akhere. Designed &amp; built with <i class="fa-solid fa-heart text-accent-2" aria-hidden="true"></i><span class="sr-only">love</span>, JavaScript &amp; Rust.</p>
+        <ul class="socials socials--sm" aria-label="Social profiles">
+          <li><a href="https://github.com/yourusername" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/yourusername" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+          <li><a href="https://x.com/yourusername" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== BACK TO TOP (with progress ring) ===================== -->
+  <a href="#home" class="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="back-to-top__track" /><circle cx="24" cy="24" r="21" class="back-to-top__ring" /></svg>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </a>
+
+  <!-- ===================== PROJECT MODAL ===================== -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" inert>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog glass-card" role="document">
+      <button type="button" class="icon-btn modal__close" data-modal-close aria-label="Close project details"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <div class="modal__media"><img src="" alt="" data-modal-img /></div>
+      <div class="modal__body">
+        <span class="project__cat font-mono" data-modal-cat></span>
+        <h3 id="modal-title" class="modal__title" data-modal-title></h3>
+        <div class="modal__content" data-modal-content></div>
+        <div class="tag-list" data-modal-tags></div>
+        <div class="project__links mt-6" data-modal-links></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATIONS ===================== -->
+  <div class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

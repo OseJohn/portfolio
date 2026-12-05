@@ -1,0 +1,50 @@
+# =============================================================================
+#  Portfolio Contact API — Rust (Axum) + PostgreSQL (SQLx) + SMTP (Lettre)
+# =============================================================================
+[package]
+name = "portfolio-api"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Contact-form backend for the personal portfolio: validates, stores in PostgreSQL and emails every inquiry."
+publish = false
+
+[dependencies]
+# --- Web framework & async runtime ------------------------------------------
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "net", "time"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["cors", "trace", "fs", "limit", "timeout", "compression-gzip", "compression-br", "set-header"] }
+
+# --- Database (PostgreSQL) --------------------------------------------------
+# Runtime-checked queries (no DATABASE_URL needed at compile time).
+# `migrate` + `macros` embed ./migrations into the binary.
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "macros", "migrate", "uuid", "chrono"] }
+
+# --- Email (SMTP) -------------------------------------------------------------
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "pool", "hostname", "tokio1", "tokio1-rustls-tls"] }
+
+# --- Serialization, config, utilities ------------------------------------------
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dotenvy = "0.15"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+thiserror = "2"
+
+# --- Logging ------------------------------------------------------------------
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# ── Build profiles ───────────────────────────────────────────────────────────
+# `cargo run` (dev): YOUR code compiles fast with debug info, while every
+# dependency (HTTP server, compression, database driver...) is optimised.
+# Without this, the dev server is several times slower than it needs to be.
+[profile.dev.package."*"]
+opt-level = 2
+
+# `cargo run --release` / `cargo build --release`: use this in production.
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
